@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getPublishedPosts } from "@/lib/cms/data";
+import { isShopPublic } from "@/lib/shop/config";
 
 const base = "https://teambergen.no";
 
@@ -14,6 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/podcast` },
     { url: `${base}/blogg`, lastModified: latest },
     { url: `${base}/kontakt` },
+    ...(isShopPublic() ? [{ url: `${base}/butikk` }] : []),
     ...posts.map((post) => ({
       url: `${base}/blogg/${post.slug}`,
       lastModified: post.published_at ? new Date(post.published_at) : undefined,

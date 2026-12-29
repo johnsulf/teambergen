@@ -22,6 +22,11 @@ const checkMessages: Record<string, string> = {
   contact_links_label_check: "Alle lenker må ha en tekst.",
   posts_slug_check: "Adressen kan bare inneholde a–z, 0–9 og bindestrek.",
   posts_title_check: "Innlegget må ha en tittel.",
+  products_name_check: "Produktet må ha et navn.",
+  products_price_check: "Prisen må være minst 3 kroner.",
+  products_slug_check: "Adressen kan bare inneholde a–z, 0–9 og bindestrek.",
+  product_variants_name_check: "Alle varianter må ha et navn.",
+  product_variants_stock_check: "Lageret kan ikke være negativt.",
   team_members_name_check: "Spilleren må ha et navn.",
   team_members_pdga_check: "PDGA-nummeret må være et positivt tall.",
 };

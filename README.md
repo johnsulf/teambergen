@@ -38,6 +38,21 @@ Legge til en ny redaktør:
 insert into public.editors (email) values ('navn@gmail.com');
 ```
 
+## Nettbutikk
+
+Butikken ligger på `/butikk` og administreres på `/admin/butikk/produkter` og `/admin/butikk/ordrer`.
+Så lenge `SHOP_PUBLIC` ikke er `true`, får alle andre enn redaktører 404.
+
+- Betaling skjer i Stripe Checkout. Webhooken `/api/stripe/webhook` markerer ordrer som betalt og
+  trekker fra lageret.
+- Fraktpris, betalingsmåter og største antall per vare står i `src/data/shop.ts`.
+
+Test lokalt med [Stripe CLI](https://docs.stripe.com/stripe-cli):
+
+```bash
+stripe listen --events checkout.session.completed,checkout.session.expired --forward-to localhost:3000/api/stripe/webhook
+```
+
 ## Hosting
 
 Siden hostes på Vercel. Hver push til `main` publiseres til [teambergen.no](https://teambergen.no),
