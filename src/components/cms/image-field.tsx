@@ -2,15 +2,21 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { uploadImage } from "@/lib/cms/upload";
+import { uploadImage, type ImageFolder } from "@/lib/cms/upload";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+
+const aspectClasses = {
+  wide: "aspect-[16/9]",
+  photo: "aspect-[3/2]",
+  square: "aspect-square",
+};
 
 interface ImageFieldProps {
   value: string | null;
   onChange: (url: string | null) => void;
-  folder: "blogg" | "team";
-  aspect?: "wide" | "photo";
+  folder: ImageFolder;
+  aspect?: keyof typeof aspectClasses;
   emptyText?: string;
 }
 
@@ -50,7 +56,7 @@ export function ImageField({ value, onChange, folder, aspect = "wide", emptyText
         }}
         className={cn(
           "relative grid place-items-center overflow-hidden border-2 border-dashed border-border bg-muted transition-colors",
-          aspect === "wide" ? "aspect-[16/9]" : "aspect-[3/2]",
+          aspectClasses[aspect],
           dragging && "border-solid bg-primary/30",
           value && "border-solid",
         )}

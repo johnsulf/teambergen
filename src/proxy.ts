@@ -6,6 +6,9 @@ import { isSupabaseConfigured, supabaseKey, supabaseUrl } from "@/lib/supabase/e
  * Fornyer Supabase-sesjonen og sender uinnloggede brukere fra /admin til
  * innloggingssiden. Selve tilgangssjekken (redaktørlisten) gjøres i
  * admin-layouten og i databasen (RLS).
+ *
+ * På /butikk fornyes bare sesjonen. Butikken svarer selv med 404 uten tilgang
+ * (se src/lib/shop/access.ts).
  */
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -32,7 +35,7 @@ export async function proxy(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  if (!user) {
+  if (!user && request.nextUrl.pathname.startsWith("/admin")) {
     const url = request.nextUrl.clone();
     url.pathname = "/logg-inn";
     url.search = "";
@@ -44,5 +47,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*"],
+  matcher: ["/admin/:path*", "/butikk/:path*"],
 };

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { socialLinks } from "@/data/site";
 
-export function Footer() {
+export function Footer({ showShop = false }: { showShop?: boolean }) {
   return (
     <footer className="border-t-2 border-border bg-secondary text-secondary-foreground">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12">
@@ -46,6 +46,14 @@ export function Footer() {
             >
               Kontakt
             </Link>
+            {showShop && (
+              <Link
+                href="/butikk"
+                className="text-sm text-secondary-foreground/70 hover:text-primary transition-colors"
+              >
+                Butikk
+              </Link>
+            )}
           </nav>
 
           <div className="flex gap-3">

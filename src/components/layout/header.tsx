@@ -12,8 +12,11 @@ const navItems = [
   { href: "/kontakt", label: "Kontakt" },
 ];
 
-export function Header() {
+const shopItem = { href: "/butikk", label: "Butikk" };
+
+export function Header({ showShop = false }: { showShop?: boolean }) {
   const [isOpen, setIsOpen] = useState(false);
+  const items = showShop ? [...navItems, shopItem] : navItems;
 
   return (
     <header className="sticky top-0 z-50 bg-background border-b-2 border-border">
@@ -24,7 +27,7 @@ export function Header() {
 
         {/* Desktop nav */}
         <div className="hidden sm:flex items-center gap-1">
-          {navItems.map((item) => (
+          {items.map((item) => (
             <Button
               key={item.href}
               variant="ghost"
@@ -63,7 +66,7 @@ export function Header() {
       {/* Mobile dropdown */}
       {isOpen && (
         <div className="sm:hidden border-t border-border px-4 py-2 bg-background">
-          {navItems.map((item) => (
+          {items.map((item) => (
             <Link
               key={item.href}
               href={item.href}

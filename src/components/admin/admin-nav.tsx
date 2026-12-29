@@ -8,6 +8,8 @@ const items = [
   { href: "/admin", label: "Innlegg", match: (p: string) => p === "/admin" || p.startsWith("/admin/innlegg") },
   { href: "/admin/team", label: "Spillere", match: (p: string) => p.startsWith("/admin/team") },
   { href: "/admin/kontakt", label: "Kontaktlenker", match: (p: string) => p.startsWith("/admin/kontakt") },
+  { href: "/admin/butikk/produkter", label: "Produkter", match: (p: string) => p.startsWith("/admin/butikk/produkter") },
+  { href: "/admin/butikk/ordrer", label: "Ordrer", match: (p: string) => p.startsWith("/admin/butikk/ordrer") },
 ];
 
 export function AdminNav() {

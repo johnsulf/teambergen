@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { structuredData } from "@/data/site";
+import { isShopPublic } from "@/lib/shop/config";
 import { EditorProvider } from "@/components/cms/editor-provider";
 import { AdminBar } from "@/components/cms/admin-bar";
 
@@ -67,6 +68,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const shopPublic = isShopPublic();
+
   return (
     <html
       lang="no"
@@ -82,9 +85,9 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen flex flex-col">
         <EditorProvider>
-          <Header />
+          <Header showShop={shopPublic} />
           <main className="grow flex flex-col">{children}</main>
-          <Footer />
+          <Footer showShop={shopPublic} />
           <AdminBar />
         </EditorProvider>
       </body>

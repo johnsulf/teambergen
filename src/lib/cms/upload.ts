@@ -5,6 +5,8 @@ import { createClient } from "@/lib/supabase/client";
 const BUCKET = "media";
 const MAX_SIDE = 2000;
 
+export type ImageFolder = "blogg" | "team" | "butikk";
+
 /** Skalerer ned store bilder og gjør dem om til WebP før opplasting. */
 async function prepareImage(file: File): Promise<{ blob: Blob; ext: string; type: string }> {
   if (file.type === "image/gif" || !file.type.startsWith("image/")) {
@@ -31,7 +33,7 @@ async function prepareImage(file: File): Promise<{ blob: Blob; ext: string; type
 }
 
 /** Laster opp et bilde til Supabase Storage og returnerer offentlig URL. */
-export async function uploadImage(file: File, folder: "blogg" | "team"): Promise<string> {
+export async function uploadImage(file: File, folder: ImageFolder): Promise<string> {
   if (!file.type.startsWith("image/")) throw new Error("Filen må være et bilde.");
   if (file.size > 25 * 1024 * 1024) throw new Error("Bildet er for stort (maks 25 MB).");
 

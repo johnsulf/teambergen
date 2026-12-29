@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { useRouter } from "next/navigation";
 
 type Status = "anonymous" | "checking" | "editor" | "denied";
 
@@ -29,7 +28,6 @@ function hasAuthCookie() {
  * slipper den ekstra JavaScripten.
  */
 export function EditorProvider({ children }: { children: React.ReactNode }) {
-  const router = useRouter();
   const [status, setStatus] = React.useState<Status>("anonymous");
   const [email, setEmail] = React.useState<string | null>(null);
   const [editMode, setEditModeState] = React.useState(false);
@@ -98,9 +96,9 @@ export function EditorProvider({ children }: { children: React.ReactNode }) {
     setStatus("anonymous");
     setEmail(null);
     setEditMode(false);
-    router.push("/");
-    router.refresh();
-  }, [router, setEditMode]);
+    // Full sidelasting, så adminsider ikke blir liggende i ruterens minne.
+    window.location.assign("/");
+  }, [setEditMode]);
 
   const value = React.useMemo<EditorContextValue>(
     () => ({
